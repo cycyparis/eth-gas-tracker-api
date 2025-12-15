@@ -1,0 +1,113 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Ethereum Gas Tracker API",
+    "version": "1.0.0",
+    "description": "API for current Ethereum gas prices and 24h history."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000",
+      "description": "Local"
+    }
+  ],
+  "paths": {
+    "/api/health": {
+      "get": {
+        "summary": "Health check",
+        "responses": {
+          "200": {
+            "description": "Service is healthy",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": { "type": "string", "example": "ok" },
+                    "timestamp": { "type": "number", "example": 1699999999999 }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/gas": {
+      "get": {
+        "summary": "Get current gas prices",
+        "responses": {
+          "200": {
+            "description": "Current gas prices",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/GasPricesResponse" },
+                "examples": {
+                  "sample": {
+                    "value": {
+                      "timestamp": 1234567890,
+                      "prices": {
+                        "slow": { "gwei": 20, "usd": 1.2, "time": "~5min" },
+                        "standard": { "gwei": 25, "usd": 1.5, "time": "~3min" },
+                        "fast": { "gwei": 30, "usd": 1.8, "time": "~1min" },
+                        "instant": { "gwei": 40, "usd": 2.4, "time": "~15sec" }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "502": { "description": "Upstream error" }
+        }
+      }
+    },
+    "/api/gas/history": {
+      "get": {
+        "summary": "Get gas price history (mocked last 24h)",
+        "responses": {
+          "200": {
+            "description": "Gas price history",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/GasPricesResponse" }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "GasPriceTier": {
+        "type": "object",
+        "properties": {
+          "gwei": { "type": "number", "example": 20 },
+          "usd": { "type": "number", "example": 1.2 },
+          "time": { "type": "string", "example": "~3min" }
+        }
+      },
+      "GasPrices": {
+        "type": "object",
+        "properties": {
+          "slow": { "$ref": "#/components/schemas/GasPriceTier" },
+          "standard": { "$ref": "#/components/schemas/GasPriceTier" },
+          "fast": { "$ref": "#/components/schemas/GasPriceTier" },
+          "instant": { "$ref": "#/components/schemas/GasPriceTier" }
+        }
+      },
+      "GasPricesResponse": {
+        "type": "object",
+        "properties": {
+          "timestamp": { "type": "number", "example": 1234567890 },
+          "prices": { "$ref": "#/components/schemas/GasPrices" }
+        }
+      }
+    }
+  }
+}
+

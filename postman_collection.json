@@ -1,0 +1,54 @@
+{
+  "info": {
+    "name": "Ethereum Gas Tracker API",
+    "_postman_id": "a9f2b02f-6f60-4e08-bf68-dc6af1e2d111",
+    "description": "Postman collection for Ethereum Gas Tracker API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "health"]
+        }
+      }
+    },
+    {
+      "name": "Current Gas",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/gas",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "gas"]
+        }
+      }
+    },
+    {
+      "name": "Gas History",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/gas/history",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "gas", "history"]
+        }
+      }
+    }
+  ],
+  "event": [],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    }
+  ]
+}
+
